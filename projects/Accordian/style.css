@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-color: black;
+  color: white;
+  font-family: sans-serif;
+  min-height: 200vh;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  width: min(1000px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 5rem;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.accordian_items {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.accordian_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.4rem;
+  background-color: #2d2d2d;
+  margin-bottom: 1.3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.accordian_bar:hover {
+  background-color: #3d3c3c;
+}
+
+.accordian_item .accordian_faq {
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.accordian_dropdown {
+  padding: 0 2.4rem;
+  background-color: #2d2d2d;
+  font-size: 2.7rem;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+}
+
+.accordian_dropdown > p {
+  min-height: 0;
+}
+
+.accordian_item.active .accordian_dropdown {
+  grid-template-rows: 1fr;
+  padding: 2.4rem;
+}
+
+.accordian_item.active .accordian_dropdown{
+  display: block;
+}
+
+.accordian_item .icon svg {
+  transition: all 0.2s ease;
+}
+
+.accordian_item.active .icon svg {
+  transform: rotate(-45deg);
+}
+
+.accordian_dropdown:target {
+  max-height: 500px;
+}
+
+
+
